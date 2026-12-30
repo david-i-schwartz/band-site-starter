@@ -1,0 +1,61 @@
+# ------------------------------------------------------------------
+#  Site wiring. This is the one file you edit by hand, once, when you
+#  set the site up (see docs/GUIDE.md, step 4). Everything else is
+#  edited in the forms at app.pagescms.org.
+# ------------------------------------------------------------------
+
+# Used only if the Band name box in Settings is empty.
+title: Your Band Here
+description: A band website.
+
+# Your site's address. For a site at https://YOURNAME.github.io/REPOSITORY/
+#   url:     https://YOURNAME.github.io
+#   baseurl: /REPOSITORY
+# With your own domain (see the guide), url is https://yourdomain and
+# baseurl is "".
+url: https://YOURNAME.github.io
+baseurl: /band-site-starter
+
+# Your band's time zone, so shows move to "Past" at your midnight.
+# Names look like America/New_York, America/Chicago, Europe/London.
+# Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: America/New_York
+
+# ---- Nothing below needs changing ----
+
+plugins:
+  - jekyll-sitemap   # builds /sitemap.xml for search engines
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+collections:
+  members:
+    output: true
+    permalink: /band/:name/
+  gigs:
+    output: false
+
+defaults:
+  - scope:
+      path: "pages"
+    values:
+      layout: page
+      permalink: /:basename/
+  - scope:
+      path: ""
+      type: members
+    values:
+      layout: member
+
+exclude:
+  - README.md
+  - LICENSE
+  - docs
+  - _tools
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

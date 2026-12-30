@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{%- assign band = site.data.settings.band_name | default: site.title -%}
+{%- assign s = site.data.settings -%}
+{%- assign w_home = site.data.words.home -%}
+{%- assign w_shows = site.data.words.shows -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign none = "" | split: "," -%}
+{%- include safe-img.html path=s.hero_photo -%}{%- assign hero_img = safe_img -%}
+{%- include safe-img.html path=s.logo -%}{%- assign home_logo = safe_img -%}
+{%- assign hero_len = hero_img | size -%}
+{%- assign logo_len = home_logo | size -%}
+{%- assign tag_len = s.tagline | size -%}
+{%- assign home_len = s.hometown | size -%}
+{%- include safe-url.html url=s.bandcamp -%}{%- assign home_bc = safe_url -%}
+{%- assign bc_len = home_bc | size -%}
+{%- assign rel_len = s.latest_release | size -%}
+{%- assign intro_len = s.home_intro | size -%}
+{%- assign gigs = site.gigs | sort: "date" -%}
+{%- assign up_n = 0 -%}
+{%- for g in gigs -%}
+  {%- assign gd = g.date | date: "%Y-%m-%d" -%}
+  {%- if gd >= today -%}{%- assign up_n = up_n | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign videos = site.data.videos | default: none | sort: "date", "first" | reverse -%}
+{%- assign latest = videos | first -%}
+{%- assign shows_page = site.pages | where: "layout", "shows" | first -%}
+{%- assign music_page = site.pages | where: "layout", "music" | first -%}
+<section class="hero{% if hero_len > 0 %} hero--photo{% endif %}{% if logo_len > 0 %} hero--logo{% endif %}">
+  {%- if hero_len > 0 %}
+  <img class="hero__img" src="{{ hero_img | relative_url | escape }}" alt="">
+  {%- endif %}
+  <div class="wrap hero__text">
+    <h1 class="hero__name">
+      {%- if logo_len > 0 -%}<img class="hero__logo" src="{{ home_logo | relative_url | escape }}" alt="{{ band | escape }}">{%- else -%}{{ band | escape }}{%- endif -%}
+    </h1>
+    {%- if tag_len > 0 or home_len > 0 %}
+    <p class="hero__tag">{{ s.tagline | escape }}{% if tag_len > 0 and home_len > 0 %} · {% endif %}{{ s.hometown | escape }}</p>
+    {%- endif %}
+  </div>
+</section>
+
+<div class="wrap home">
+  {%- if intro_len > 0 %}
+  <section class="home-intro">
+    <p>{{ s.home_intro | escape }}</p>
+  </section>
+  {%- endif %}
+  <section class="card next-show" aria-labelledby="next-h">
+    <h2 id="next-h" class="next-show__title">{{ w_home.next_show | default: "Next show" | escape }}</h2>
+    <ul class="gigs gigs--next" data-gig-list="next">
+      {%- for g in gigs %}
+      {%- assign gd = g.date | date: "%Y-%m-%d" %}
+      {%- if gd >= today %}
+      {% include gig.html gig=g list="upcoming" %}
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p class="no-shows" data-empty-for="next"{% if up_n > 0 %} hidden{% endif %}>{{ w_shows.nothing_booked | default: "Nothing booked right now. Check back soon." | escape }}</p>
+    <p class="next-show__all"><a class="btn btn--line" href="{{ shows_page.url | relative_url }}">{{ w_home.all_shows_button | default: "All shows →" | escape }}</a></p>
+  </section>
+
+  {%- if latest %}
+  <section class="home-video" aria-labelledby="video-h">
+    <h2 id="video-h" class="section-title">{{ w_home.latest_video | default: "Latest video" | escape }}</h2>
+    {% include video.html url=latest.link title=latest.title date=latest.date %}
+    <p><a href="{{ music_page.url | relative_url }}#watch">{{ w_home.all_videos_link | default: "All videos →" | escape }}</a></p>
+  </section>
+  {%- endif %}
+
+  {%- if bc_len > 0 %}
+  <section class="panel listen" aria-labelledby="listen-h">
+    <h2 id="listen-h">{{ w_home.listen_heading | default: "Listen" | escape }}</h2>
+    {%- if rel_len > 0 %}
+    <p class="listen__release">{{ s.latest_release | escape }}</p>
+    {%- endif %}
+    <p>{{ w_home.listen_text | default: "Stream it, or buy it to support the band." | escape }}</p>
+    <a class="btn btn--accent" href="{{ home_bc | escape }}">{{ w_home.listen_button | default: "Listen now →" | escape }}</a>
+  </section>
+  {%- endif %}
+
+  {{ content }}
+</div>

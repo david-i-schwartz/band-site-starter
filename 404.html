@@ -1,0 +1,12 @@
+---
+layout: default
+title: Wrong turn
+permalink: /404.html
+sitemap: false
+---
+{%- assign w_404 = site.data.words.missing_page -%}
+<div class="wrap page-head">
+  <h1>{{ w_404.heading | default: "Wrong turn" | escape }}</h1>
+  <p class="lede">{{ w_404.text | default: "That page doesn't exist (or it moved)." | escape }}</p>
+  <p><a class="btn btn--accent" href="{{ '/' | relative_url }}">{{ w_404.button | default: "Back to the home page" | escape }}</a></p>
+</div>

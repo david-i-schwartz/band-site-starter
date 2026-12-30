@@ -1,0 +1,456 @@
+# ------------------------------------------------------------------
+#  Pages CMS setup: this file builds the editing forms you and your
+#  bandmates see at app.pagescms.org. You only need to open it to add
+#  or change a form (see docs/GUIDE.md). Docs: https://pagescms.org/docs
+# ------------------------------------------------------------------
+
+settings:
+  commit:
+    identity: user   # saves show who made them
+
+media:
+  input: photos
+  output: /photos
+
+content:
+
+  - name: gigs
+    label: Shows
+    type: collection
+    path: _gigs
+    filename: "{fields.date}-{primary}.md"
+    view:
+      fields: [date, venue, city]
+      primary: venue
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: date
+        label: Date of the show
+        type: date
+        required: true
+      - name: venue
+        label: Venue
+        type: string
+        required: true
+      - name: city
+        label: Town
+        type: string
+      - name: time
+        label: "Time (for example: Doors 8 PM)"
+        type: string
+      - name: with
+        label: Other bands on the bill
+        type: string
+      - name: price
+        label: "Price and ages (for example: $10 · 21+)"
+        type: string
+      - name: tickets
+        label: Ticket link (leave blank if there isn't one)
+        type: string
+      - name: event
+        label: Facebook event or venue page link
+        type: string
+
+  - name: videos
+    label: Videos (Music page)
+    type: file
+    path: _data/videos.yml
+    format: yaml
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: link
+        label: YouTube link (tap Share on YouTube, then Copy)
+        type: string
+        required: true
+      - name: date
+        label: Date (newest shows first)
+        type: date
+
+  - name: releases
+    label: Releases (Music page)
+    type: file
+    path: _data/releases.yml
+    format: yaml
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: year
+        label: Year (newest shows first)
+        type: number
+      - name: bandcamp
+        label: Bandcamp link to this release
+        type: string
+      - name: player
+        label: Bandcamp player (optional)
+        description: "On the release's Bandcamp page, tap Share / Embed, then Embed this album, and paste the code it gives you here. Leave it empty and fans just get a button."
+        type: text
+      - name: tracks
+        label: Track names (one per box)
+        type: string
+        list: true
+
+  - name: photo_sets
+    label: Photos (Photos page)
+    type: file
+    path: _data/photos.yml
+    format: yaml
+    list: true
+    fields:
+      - name: title
+        label: What and where (for example, Spring show at The Example Room)
+        type: string
+        required: true
+      - name: date
+        label: Date (newest shows first)
+        type: date
+      - name: photos
+        label: Photos (tap Upload and pick several at once; drag to change the order)
+        description: "Each photo must be under 3 MB. A bigger one fails with error 413. When they have all uploaded, tap Save."
+        type: image
+        required: true
+        options:
+          path: photos/band
+          multiple: true
+      - name: credit
+        label: Photo credit (optional, for example Photos by Jane Doe)
+        type: string
+
+  - name: members
+    label: Members
+    type: collection
+    path: _members
+    filename: "{primary}.md"
+    view:
+      fields: [title, plays]
+      primary: title
+      sort: [order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: plays
+        label: Plays
+        type: string
+      - name: order
+        label: Order on the band page (1 = first)
+        type: number
+      - name: photo
+        label: Photo
+        description: "The photo must be under 3 MB. A bigger one fails with error 413. After it shows here, tap Save, or it will not be on the site."
+        type: image
+        options:
+          path: photos/members
+      - name: photos
+        label: More photos (shown under the bio; pick several at once, drag to change the order)
+        description: "Each photo must be under 3 MB. A bigger one fails with error 413. When they have all uploaded, tap Save."
+        type: image
+        options:
+          path: photos/members
+          multiple: true
+      - name: one_liner
+        label: One-liner (shows on the band page)
+        type: string
+      - name: gear
+        label: Gear (one item per line)
+        type: string
+        list: true
+      - name: gear_photos
+        label: Gear photos (pick several at once; drag to change the order)
+        description: "Each photo must be under 3 MB. A bigger one fails with error 413. When they have all uploaded, tap Save."
+        type: image
+        options:
+          path: photos/gear
+          multiple: true
+      - name: influences
+        label: Influences
+        type: string
+      - name: body
+        label: Bio
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: pages
+    filename: "{primary}.md"
+    operations:
+      delete: false
+      rename: false
+    view:
+      fields: [title, menu]
+      primary: title
+      sort: [menu_order]
+      default: { sort: menu_order, order: asc }
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: menu
+        label: Show this page in the menu (untick to hide a page you don't use, like Gear or Press Kit)
+        type: boolean
+        default: false
+      - name: menu_order
+        label: Place in the menu (Shows is 10, Music 20, … Merch 70; lower numbers come first)
+        type: number
+        default: 80
+      - name: layout
+        type: string
+        hidden: true
+        default: page
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: press
+    label: Press kit (Press Kit page)
+    type: file
+    path: _data/press.yml
+    format: yaml
+    fields:
+      - name: short_bio
+        label: Short bio (two or three sentences a promoter can paste into a show listing)
+        type: text
+      - name: quotes
+        label: Quotes about the band
+        type: object
+        list: true
+        fields:
+          - { name: quote, label: "Quote", type: text }
+          - { name: source, label: "Who said it", type: string }
+      - name: photos
+        label: Press photos (pick several at once; drag to change the order)
+        description: "Each photo must be under 3 MB. A bigger one fails with error 413. When they have all uploaded, tap Save."
+        type: image
+        options:
+          path: photos/band
+          multiple: true
+      - name: tech_notes
+        label: For sound and stage (line-up, inputs, anything the sound person should know)
+        type: text
+
+  - name: wording
+    label: Wording (headings and buttons)
+    type: file
+    path: _data/words.yml
+    format: yaml
+    fields:
+      - name: everywhere
+        label: On every page
+        type: object
+        fields:
+          - { name: menu_button, label: "Phone menu button", type: string }
+          - { name: close_button, label: "Phone menu button while the menu is open", type: string }
+          - { name: list_heading, label: "Email-list box heading (shows once Settings has a signup link)", type: string }
+          - { name: list_text, label: "Email-list box text", type: string }
+          - { name: list_button, label: "Email-list box button", type: string }
+          - { name: bandcamp_heading, label: "Bandcamp box heading (shows when there's no email list)", type: string }
+          - { name: bandcamp_text, label: "Bandcamp box text", type: string }
+          - { name: bandcamp_button, label: "Bandcamp box button", type: string }
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: next_show, label: "Heading over the next show", type: string }
+          - { name: all_shows_button, label: "Button under the next show", type: string }
+          - { name: latest_video, label: "Heading over the latest video", type: string }
+          - { name: all_videos_link, label: "Link under the latest video", type: string }
+          - { name: listen_heading, label: "Listen box heading", type: string }
+          - { name: listen_text, label: "Listen box text", type: string }
+          - { name: listen_button, label: "Listen box button", type: string }
+      - name: shows
+        label: Shows page
+        type: object
+        fields:
+          - { name: upcoming, label: "Heading over upcoming shows", type: string }
+          - { name: nothing_booked, label: "Message when nothing is booked (also on the home page)", type: string }
+          - { name: past, label: "Heading over past shows", type: string }
+          - { name: no_past, label: "Message when there are no past shows", type: string }
+          - { name: tickets_button, label: "Tickets button on a show", type: string }
+          - { name: event_button, label: "Event button on a show", type: string }
+          - { name: booking_heading, label: "Booking box heading", type: string }
+          - { name: booking_text, label: "Booking box text", type: string }
+          - { name: gear_link, label: "Booking box link to the Gear page (only shows while Gear is in the menu)", type: string }
+          - { name: email_button, label: "Booking box button (when there's a band email)", type: string }
+          - { name: contact_button, label: "Booking box button (when there's no band email)", type: string }
+      - name: music
+        label: Music page
+        type: object
+        fields:
+          - { name: listen_heading, label: "Heading over the albums (also its jump button)", type: string }
+          - { name: watch_heading, label: "Heading over the videos (also its jump button)", type: string }
+          - { name: buy_button, label: "Button under each release", type: string }
+          - { name: no_releases, label: "Message when there are no releases", type: string }
+          - { name: no_videos, label: "Message when there are no videos", type: string }
+          - { name: more_button, label: "Button to the YouTube channel", type: string }
+      - name: members
+        label: Member pages and the Gear page
+        type: object
+        fields:
+          - { name: rig_heading, label: "Gear heading on a member's page", type: string }
+          - { name: no_gear, label: "Message when someone has no gear listed (also on the Gear page)", type: string }
+          - { name: gear_link, label: "Link to the Gear page", type: string }
+          - { name: influences_heading, label: "Influences heading", type: string }
+          - { name: photos_heading, label: "Heading over a member's extra photos", type: string }
+          - { name: previous, label: "Link to the previous member", type: string }
+          - { name: next, label: "Link to the next member", type: string }
+      - name: photos
+        label: Photos page
+        type: object
+        fields:
+          - { name: no_photos, label: "Message when there are no photos", type: string }
+          - { name: more_heading, label: "Heading over photos uploaded straight to Media (only shows when there are photo sets too)", type: string }
+      - name: contact
+        label: Contact page
+        type: object
+        fields:
+          - { name: email_heading, label: "Email box heading", type: string }
+          - { name: email_button, label: "Email box button", type: string }
+          - { name: socials_heading, label: "Heading over the social buttons (when there's a band email)", type: string }
+          - { name: socials_heading_no_email, label: "Heading over the social buttons (when there's no band email)", type: string }
+          - { name: nothing_yet, label: "Message when there's no email and no social links", type: string }
+      - name: merch
+        label: Merch page
+        type: object
+        fields:
+          - { name: shop_button, label: "Shop button", type: string }
+          - { name: coming_soon, label: "Message before there's a merch link", type: string }
+      - name: press
+        label: Press Kit page
+        type: object
+        fields:
+          - { name: bio_heading, label: "Heading over the short bio", type: string }
+          - { name: quotes_heading, label: "Heading over the quotes", type: string }
+          - { name: photos_heading, label: "Heading over the press photos", type: string }
+          - { name: photos_note, label: "Note under that heading", type: string }
+          - { name: logo_heading, label: "Heading over the logo", type: string }
+          - { name: tech_heading, label: "Heading over the sound and stage notes", type: string }
+          - { name: contact_heading, label: "Heading over the booking email", type: string }
+          - { name: links_heading, label: "Heading over the links", type: string }
+      - name: missing_page
+        label: Page-not-found page
+        type: object
+        fields:
+          - { name: heading, label: "Heading", type: string }
+          - { name: text, label: "Text", type: string }
+          - { name: button, label: "Button back to the home page", type: string }
+
+  - name: settings
+    label: Settings (name, look, links, logo)
+    type: file
+    path: _data/settings.yml
+    format: yaml
+    fields:
+      - name: band_name
+        label: Band name
+        type: string
+      - name: look
+        label: Look (changes the whole site's style and layout)
+        description: "Marquee: gig poster, light. Midnight: clean and modern, dark. Porch: warm and handmade, light. Blackout: stark and loud, dark. Pick one, tap Save, and look at the site in two minutes."
+        type: select
+        default: marquee
+        options:
+          values:
+            - { value: marquee, label: "Marquee" }
+            - { value: midnight, label: "Midnight" }
+            - { value: porch, label: "Porch" }
+            - { value: blackout, label: "Blackout" }
+      - name: accent
+        label: Colour (the one colour used for buttons and highlights)
+        description: "Leave it on the first choice to use the look's own colour."
+        type: select
+        options:
+          values:
+            - { value: "", label: "The look's own colour" }
+            - { value: red, label: "Red" }
+            - { value: orange, label: "Orange" }
+            - { value: yellow, label: "Yellow" }
+            - { value: green, label: "Green" }
+            - { value: teal, label: "Teal" }
+            - { value: blue, label: "Blue" }
+            - { value: purple, label: "Purple" }
+            - { value: pink, label: "Pink" }
+      - name: home_intro
+        label: A few lines about the band, for the home page (optional)
+        type: text
+      - name: tagline
+        label: Tagline (one line under the band name on the home page)
+        type: string
+      - name: hometown
+        label: Hometown
+        type: string
+      - name: band_email
+        label: Band email (for booking)
+        type: string
+      - name: booking_note
+        label: Note for venues and promoters (shows on the Contact page)
+        type: text
+      - name: logo
+        label: Logo (a PNG with a see-through background works best)
+        description: "The photo must be under 3 MB. A bigger one fails with error 413. After it shows here, tap Save, or it will not be on the site."
+        type: image
+        options:
+          path: photos/site
+      - name: hero_photo
+        label: Big photo at the top of the home page
+        description: "The photo must be under 3 MB. A bigger one fails with error 413. After it shows here, tap Save, or it will not be on the site."
+        type: image
+        options:
+          path: photos/site
+      - name: share_image
+        label: Picture shown when someone shares a link to the site (square works best)
+        description: "Used by Facebook, texts and other apps for the link preview. The photo must be under 3 MB. After it shows here, tap Save."
+        type: image
+        options:
+          path: photos/site
+      - name: icon
+        label: Small square icon for browser tabs and phone home screens (optional)
+        description: "A square PNG, at least 180 pixels wide. Leave it empty to use the built-in music-note icon."
+        type: image
+        options:
+          path: photos/site
+      - name: latest_release
+        label: Name of our latest release
+        type: string
+      - name: bandcamp
+        label: Bandcamp link
+        type: string
+      - name: mailing_list
+        label: Email-list signup link (leave blank if you don't have one)
+        type: string
+      - name: merch
+        label: Merch link (the Merch page shows in the menu once this is filled in)
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: facebook
+        label: Facebook link
+        type: string
+      - name: youtube
+        label: YouTube channel link
+        type: string
+      - name: tiktok
+        label: TikTok link
+        type: string
+      - name: twitch
+        label: Twitch link
+        type: string
+      - name: spotify
+        label: Spotify link
+        type: string

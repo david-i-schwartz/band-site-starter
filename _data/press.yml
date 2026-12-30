@@ -1,0 +1,8 @@
+short_bio: "Your Band Here is a made-up four-piece from Anytown. Replace this with two or three sentences a promoter can paste straight into a show listing: who you are, what you sound like, and one thing worth knowing."
+quotes:
+  - quote: A sample quote. Put a line from a review, a venue, or another band here.
+    source: The Anytown Example
+photos:
+  - /photos/band/sample-live-1.svg
+  - /photos/band/sample-live-2.svg
+tech_notes: "Four-piece: two vocals, guitar, bass, keys, and drums. Replace this with your stage plot, input list, and anything the sound person should know."

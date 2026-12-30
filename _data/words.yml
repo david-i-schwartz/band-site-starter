@@ -1,0 +1,69 @@
+everywhere:
+  menu_button: Menu
+  close_button: Close
+  list_heading: Get show dates by email
+  list_text: Shows and new music. Nothing else.
+  list_button: Join the list
+  bandcamp_heading: Hear it first
+  bandcamp_text: Follow us on Bandcamp and you'll get an email when new music comes out.
+  bandcamp_button: Follow on Bandcamp
+home:
+  next_show: Next show
+  all_shows_button: All shows →
+  latest_video: Latest video
+  all_videos_link: All videos →
+  listen_heading: Listen
+  listen_text: Stream it, or buy it to support the band.
+  listen_button: Listen now →
+shows:
+  upcoming: Upcoming
+  nothing_booked: Nothing booked right now. Check back soon.
+  past: Past shows
+  no_past: None yet.
+  tickets_button: Tickets
+  event_button: Event page
+  booking_heading: Want us on your bill?
+  booking_text: "Venues, promoters, and bands: get in touch."
+  gear_link: See our gear →
+  email_button: Email the band
+  contact_button: Get in touch
+music:
+  listen_heading: Listen
+  watch_heading: Watch
+  buy_button: Buy or stream →
+  no_releases: Recordings coming soon.
+  no_videos: Videos coming soon.
+  more_button: More on YouTube →
+members:
+  rig_heading: Gear
+  no_gear: Gear list coming soon.
+  gear_link: The whole band's gear →
+  influences_heading: Influences
+  photos_heading: More photos
+  previous: ← Previous
+  next: Next →
+photos:
+  no_photos: Photos coming soon.
+  more_heading: More photos
+contact:
+  email_heading: Email the band
+  email_button: Write to us
+  socials_heading: Or find us here
+  socials_heading_no_email: Find us on
+  nothing_yet: Contact details coming soon.
+merch:
+  shop_button: Shop merch →
+  coming_soon: Merch is on the way. Check back soon.
+press:
+  bio_heading: Short bio
+  quotes_heading: What people say
+  photos_heading: Press photos
+  photos_note: Tap a photo to open it full size, then save it.
+  logo_heading: Logo
+  tech_heading: For sound and stage
+  contact_heading: Booking
+  links_heading: Links
+missing_page:
+  heading: Wrong turn
+  text: That page doesn't exist (or it moved).
+  button: Back to the home page

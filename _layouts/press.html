@@ -1,0 +1,90 @@
+---
+layout: default
+---
+{%- comment -%}
+  Press kit: one page a venue, promoter, or writer can use without asking
+  for anything. Filled from the Press kit form (_data/press.yml) and from
+  Settings. Any empty part is left out.
+{%- endcomment -%}
+{%- assign s = site.data.settings -%}
+{%- assign band = s.band_name | default: site.title -%}
+{%- assign pk = site.data.press -%}
+{%- assign w_press = site.data.words.press -%}
+{%- assign bio_len = pk.short_bio | size -%}
+{%- assign tech_len = pk.tech_notes | size -%}
+{%- assign quote_n = pk.quotes | size -%}
+{%- include safe-email.html email=s.band_email -%}{%- assign press_email = safe_email -%}
+{%- assign email_len = press_email | size -%}
+{%- include safe-img.html path=s.logo -%}{%- assign press_logo = safe_img -%}
+{%- assign logo_len = press_logo | size -%}
+{%- capture press_photos -%}
+  {%- for ph in pk.photos -%}
+    {%- include safe-img.html path=ph -%}
+    {%- assign ph_len = safe_img | size -%}
+    {%- if ph_len > 0 %}
+    <li><a href="{{ safe_img | relative_url | escape }}"><img src="{{ safe_img | relative_url | escape }}" alt="{{ band | escape }}, press photo {{ forloop.index }}" loading="lazy"></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign photos_len = press_photos | strip | size -%}
+{%- capture socials_html %}{% include socials.html %}{% endcapture -%}
+{%- assign socials_len = socials_html | strip | size -%}
+<div class="wrap press">
+  <header class="page-head">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="lede">{{ content }}</div>
+  </header>
+  {%- if bio_len > 0 %}
+  <section class="section" aria-labelledby="pk-bio-h">
+    <h2 id="pk-bio-h" class="section-title">{{ w_press.bio_heading | default: "Short bio" | escape }}</h2>
+    <p class="press__bio">{{ pk.short_bio | escape }}</p>
+  </section>
+  {%- endif %}
+  {%- if quote_n > 0 %}
+  <section class="section" aria-labelledby="pk-quotes-h">
+    <h2 id="pk-quotes-h" class="section-title">{{ w_press.quotes_heading | default: "What people say" | escape }}</h2>
+    {%- for q in pk.quotes %}
+    {%- assign q_len = q.quote | size %}
+    {%- assign src_len = q.source | size %}
+    {%- if q_len > 0 %}
+    <figure class="press__quote">
+      <blockquote><p>{{ q.quote | escape }}</p></blockquote>
+      {%- if src_len > 0 %}<figcaption>{{ q.source | escape }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+  {%- endif %}
+  {%- if photos_len > 0 %}
+  <section class="section" aria-labelledby="pk-photos-h">
+    <h2 id="pk-photos-h" class="section-title">{{ w_press.photos_heading | default: "Press photos" | escape }}</h2>
+    <p class="soft">{{ w_press.photos_note | default: "Tap a photo to open it full size, then save it." | escape }}</p>
+    <ul class="gallery">{{ press_photos }}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- if logo_len > 0 %}
+  <section class="section" aria-labelledby="pk-logo-h">
+    <h2 id="pk-logo-h" class="section-title">{{ w_press.logo_heading | default: "Logo" | escape }}</h2>
+    <p><a class="press__logo" href="{{ press_logo | relative_url | escape }}"><img src="{{ press_logo | relative_url | escape }}" alt="{{ band | escape }} logo"></a></p>
+  </section>
+  {%- endif %}
+  {%- if tech_len > 0 %}
+  <section class="section" aria-labelledby="pk-tech-h">
+    <h2 id="pk-tech-h" class="section-title">{{ w_press.tech_heading | default: "For sound and stage" | escape }}</h2>
+    <p class="press__tech">{{ pk.tech_notes | escape | newline_to_br }}</p>
+  </section>
+  {%- endif %}
+  {%- if email_len > 0 %}
+  <section class="section" aria-labelledby="pk-contact-h">
+    <h2 id="pk-contact-h" class="section-title">{{ w_press.contact_heading | default: "Booking" | escape }}</h2>
+    <p class="contact-email"><a href="mailto:{{ press_email | escape }}">{{ press_email | escape }}</a></p>
+  </section>
+  {%- endif %}
+  {%- if socials_len > 0 %}
+  <section class="section" aria-labelledby="pk-links-h">
+    <h2 id="pk-links-h" class="section-title">{{ w_press.links_heading | default: "Links" | escape }}</h2>
+    {{ socials_html }}
+  </section>
+  {%- endif %}
+</div>

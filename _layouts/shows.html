@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- assign s = site.data.settings -%}
+{%- assign w_shows = site.data.words.shows -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign gigs = site.gigs | sort: "date" -%}
+{%- assign past_gigs = site.gigs | sort: "date" | reverse -%}
+{%- assign up_n = 0 -%}
+{%- assign past_n = 0 -%}
+{%- for g in gigs -%}
+  {%- assign gd = g.date | date: "%Y-%m-%d" -%}
+  {%- if gd >= today -%}{%- assign up_n = up_n | plus: 1 -%}{%- else -%}{%- assign past_n = past_n | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- include safe-email.html email=s.band_email -%}{%- assign shows_email = safe_email -%}
+{%- assign email_len = shows_email | size -%}
+{%- assign contact_page = site.pages | where: "layout", "contact" | first -%}
+{%- assign gear_page = site.pages | where: "layout", "gear" | first -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="lede">{{ content }}</div>
+  </header>
+
+  <section class="section" aria-labelledby="up-h">
+    <h2 id="up-h" class="section-title">{{ w_shows.upcoming | default: "Upcoming" | escape }}</h2>
+    <ul class="gigs gigs--upcoming" data-gig-list="upcoming">
+      {%- for g in gigs %}
+      {%- assign gd = g.date | date: "%Y-%m-%d" %}
+      {%- if gd >= today %}
+      {% include gig.html gig=g list="upcoming" %}
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p class="no-shows" data-empty-for="upcoming"{% if up_n > 0 %} hidden{% endif %}>{{ w_shows.nothing_booked | default: "Nothing booked right now. Check back soon." | escape }}</p>
+  </section>
+
+  <section class="section" aria-labelledby="past-h">
+    <h2 id="past-h" class="section-title">{{ w_shows.past | default: "Past shows" | escape }}</h2>
+    <ul class="past" data-gig-list="past">
+      {%- for g in past_gigs %}
+      {%- assign gd = g.date | date: "%Y-%m-%d" %}
+      {%- if gd < today %}
+      {% include gig.html gig=g list="past" %}
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p class="no-shows" data-empty-for="past"{% if past_n > 0 %} hidden{% endif %}>{{ w_shows.no_past | default: "None yet." | escape }}</p>
+  </section>
+
+  <section class="booking" aria-labelledby="book-h">
+    <h2 id="book-h">{{ w_shows.booking_heading | default: "Want us on your bill?" | escape }}</h2>
+    <p>{{ w_shows.booking_text | default: "Venues, promoters, and bands: get in touch." | escape }}</p>
+    {%- if gear_page and gear_page.menu %}
+    <p><a href="{{ gear_page.url | relative_url }}">{{ w_shows.gear_link | default: "See our gear →" | escape }}</a></p>
+    {%- endif %}
+    {%- if email_len > 0 %}
+    <a class="btn btn--invert" href="mailto:{{ shows_email | escape }}">{{ w_shows.email_button | default: "Email the band" | escape }}</a>
+    {%- else %}
+    <a class="btn btn--invert" href="{{ contact_page.url | relative_url }}">{{ w_shows.contact_button | default: "Get in touch" | escape }}</a>
+    {%- endif %}
+  </section>
+</div>

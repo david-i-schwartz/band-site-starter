@@ -1,0 +1,24 @@
+# Test-builds the site on every branch except main and on pull requests,
+# with the same build steps as the publish workflow, and runs the quick
+# checks, so a change is checked before it goes live. Never publishes.
+name: Check site builds
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Quick checks (colours, looks, forms)
+        run: python3 _tools/check_kit.py
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site

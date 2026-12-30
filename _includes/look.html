@@ -1,0 +1,20 @@
+{%- comment -%}
+  Works out the site's look and accent colour from Settings, and only
+  accepts values from the two lists below. Anything else falls back to the
+  first look and that look's own colour. Sets: look, accent, look_dark.
+{%- endcomment -%}
+{%- assign looks = "marquee,midnight,porch,blackout" | split: "," -%}
+{%- assign accents = "red,orange,yellow,green,teal,blue,purple,pink" | split: "," -%}
+{%- assign look = site.data.settings.look | append: "" | downcase | strip -%}
+{%- unless looks contains look -%}{%- assign look = "marquee" -%}{%- endunless -%}
+{%- assign accent = site.data.settings.accent | append: "" | downcase | strip -%}
+{%- unless accents contains accent -%}
+  {%- case look -%}
+    {%- when "midnight" -%}{%- assign accent = "teal" -%}
+    {%- when "porch" -%}{%- assign accent = "orange" -%}
+    {%- when "blackout" -%}{%- assign accent = "green" -%}
+    {%- else -%}{%- assign accent = "red" -%}
+  {%- endcase -%}
+{%- endunless -%}
+{%- assign look_dark = false -%}
+{%- if look == "midnight" or look == "blackout" -%}{%- assign look_dark = true -%}{%- endif -%}

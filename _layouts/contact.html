@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- assign s = site.data.settings -%}
+{%- assign w_contact = site.data.words.contact -%}
+{%- include safe-email.html email=s.band_email -%}{%- assign contact_email = safe_email -%}
+{%- assign email_len = contact_email | size -%}
+{%- assign note_len = s.booking_note | size -%}
+{%- capture socials_html %}{% include socials.html %}{% endcapture -%}
+{%- assign socials_len = socials_html | strip | size -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="lede">{{ content }}</div>
+  </header>
+  {%- if email_len > 0 %}
+  <section class="card contact-card" aria-labelledby="email-h">
+    <h2 id="email-h">{{ w_contact.email_heading | default: "Email the band" | escape }}</h2>
+    <p class="contact-email">{{ contact_email | escape }}</p>
+    {%- if note_len > 0 %}
+    <p>{{ s.booking_note | escape }}</p>
+    {%- endif %}
+    <a class="btn btn--accent" href="mailto:{{ contact_email | escape }}">{{ w_contact.email_button | default: "Write to us" | escape }}</a>
+  </section>
+  {%- endif %}
+  {%- if socials_len > 0 %}
+  <section class="section" aria-labelledby="follow-h">
+    <h2 id="follow-h" class="section-title">{% if email_len > 0 %}{{ w_contact.socials_heading | default: "Or find us here" | escape }}{% else %}{{ w_contact.socials_heading_no_email | default: "Find us on" | escape }}{% endif %}</h2>
+    {{ socials_html }}
+  </section>
+  {%- elsif email_len == 0 %}
+  <p>{{ w_contact.nothing_yet | default: "Contact details coming soon." | escape }}</p>
+  {%- endif %}
+</div>

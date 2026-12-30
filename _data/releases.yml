@@ -1,0 +1,16 @@
+- title: First Record
+  year: 2026
+  bandcamp: https://example.com/music/first-record
+  player: ""
+  tracks:
+    - Opening Song
+    - The Fast One
+    - The Slow One
+    - Song With The Long Title (Live)
+    - Closing Song
+- title: Early Demos
+  year: 2024
+  bandcamp: https://example.com/music/early-demos
+  tracks:
+    - Demo One
+    - Demo Two

@@ -1,0 +1,52 @@
+<!doctype html>
+{%- include look.html -%}
+{%- assign s = site.data.settings -%}
+{%- assign band = s.band_name | default: site.title -%}
+<html lang="en" class="no-js" data-look="{{ look }}" data-accent="{{ accent }}" data-tz="{{ site.timezone | default: 'America/New_York' | escape }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className = 'js';</script>
+{%- if page.url == "/" -%}
+  {%- assign page_title = band -%}
+{%- else -%}
+  {%- capture page_title %}{{ page.title }} · {{ band }}{% endcapture -%}
+{%- endif -%}
+{%- assign desc = page.one_liner | default: s.tagline | default: site.description -%}
+{%- assign share_raw = page.photo | default: s.share_image | default: s.hero_photo | default: s.logo -%}
+{%- include safe-img.html path=share_raw -%}{%- assign share_img = safe_img -%}
+{%- include safe-img.html path=s.icon -%}{%- assign icon_img = safe_img -%}
+{%- assign icon_len = icon_img | size %}
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ desc | strip_html | escape }}">
+<meta property="og:site_name" content="{{ band | escape }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ desc | strip_html | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{%- assign share_len = share_img | size %}
+{% if share_len > 0 %}<meta property="og:image" content="{{ share_img | absolute_url | escape }}">{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if icon_len > 0 %}
+<link rel="icon" href="{{ icon_img | relative_url | escape }}">
+<link rel="apple-touch-icon" href="{{ icon_img | relative_url | escape }}">
+{%- else %}
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+{%- endif %}
+<meta name="theme-color" content="{% case look %}{% when 'midnight' %}#0B1020{% when 'porch' %}#F7F2E8{% when 'blackout' %}#000000{% else %}#F6EFE0{% endcase %}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include header.html %}
+<main id="main">
+{%- comment -%} Photos added inside page text are saved as /photos/...; this makes them work when the site lives in a sub-folder address too. {%- endcomment -%}
+{%- capture fixed_src %}src="{{ site.baseurl }}/photos/{% endcapture -%}
+{{ content | replace: 'src="/photos/', fixed_src }}
+</main>
+{% include footer.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

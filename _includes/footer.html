@@ -1,0 +1,9 @@
+{%- assign band = site.data.settings.band_name | default: site.title -%}
+{%- assign s = site.data.settings -%}
+<footer class="foot">
+  <div class="wrap">
+    {% include signup.html %}
+    {% unless page.layout == "contact" or page.layout == "press" %}{% include socials.html %}{% endunless %}
+    <p class="fine">© {{ site.time | date: "%Y" }} {{ band | escape }}{% assign home_len = s.hometown | size %}{% if home_len > 0 %} · {{ s.hometown | escape }}{% endif %}</p>
+  </div>
+</footer>
