@@ -21,7 +21,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # GitHub's free plan publishes public repositories only. While a copy is
+  # private, this skips the build quietly instead of failing every day.
+  ready:
+    runs-on: ubuntu-latest
+    outputs:
+      public: ${{ steps.look.outputs.public }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = "false" ]; then
+            echo "public=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "This repository is private, so there is nothing to publish yet."
+          fi
+
   build:
+    needs: ready
+    if: needs.ready.outputs.public == 'yes'
     runs-on: ubuntu-latest
     permissions:
       contents: read
