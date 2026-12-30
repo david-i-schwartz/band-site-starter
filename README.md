@@ -2,6 +2,8 @@
 
 A free website for a band: shows, music, members, photos, gear, a press kit, and contact, in one of four looks. You and your bandmates edit it in web forms (Pages CMS). GitHub builds and hosts it. Shows move from Upcoming to Past by themselves.
 
+**See it first:** the [live demo](https://david-i-schwartz.github.io/band-site-starter/) is this kit exactly as you get it, with its made-up sample band.
+
 **Setting it up for the first time?** Read **[docs/GUIDE.md](docs/GUIDE.md)**. It goes from making a GitHub account to your first edit.
 
 **Handing the site to bandmates?** Send them **[docs/BANDMATES.md](docs/BANDMATES.md)**. It assumes they have never seen any of this.
