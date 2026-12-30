@@ -13,7 +13,7 @@ description: A band website.
 #   baseurl: /REPOSITORY
 # With your own domain (see the guide), url is https://yourdomain and
 # baseurl is "".
-url: https://YOURNAME.github.io
+url: https://david-i-schwartz.github.io
 baseurl: /band-site-starter
 
 # Your band's time zone, so shows move to "Past" at your midnight.
